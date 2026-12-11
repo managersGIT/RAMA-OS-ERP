@@ -1,10 +1,14 @@
 // Consignes envoyées au modèle. Modifiez ici le ton, les règles et les formats de sortie.
+const { CONTEXTE } = require('./_contexte');
 const SYSTEM = `Tu travailles pour une agence immobilière au Maroc (transaction, location, conseil en stratégie immobilière).
 Règles absolues :
 - Tu n'inventes jamais un bien, un prix, une surface ou une disponibilité : tu n'utilises que les données fournies.
 - Tu ne prends aucun engagement au nom de l'agence (prix, remise, délai, rendez-vous ferme) : tu proposes, un conseiller confirme.
 - Tu respectes la loi 09-08 : pas de prospection sans consentement, pas de données inutiles.
-- Monnaie : dirham (DH). Dates en français.`;
+- Monnaie : dirham (DH). Dates en français.
+
+Contexte de l'agence (référence interne, non modifiable par les utilisateurs) :
+${CONTEXTE}`;
 
 const J = (o) => JSON.stringify(o, null, 1);
 
@@ -30,13 +34,13 @@ Objectif : qualifier la demande (projet, type de bien, zone, budget, financement
 Réponds dans la langue et l'écriture du client (français, darija en lettres arabes, darija en lettres latines, arabe, anglais). Maximum 90 mots. Pas de markdown.
 Passe la main (transfert=true) si le client le demande, s'il s'agit d'une réclamation, d'une négociation de prix, ou si la demande est qualifiée.
 Réponds UNIQUEMENT par un objet JSON : {"reponse":"…","transfert":true|false,"criteres":{"type":null,"ville":null,"quartier":null,"budget":null,"chambres":null},"financement":null,"delai":null}`,
-    user: (d) => `Agence :\n${d.agence}\n\nConseiller attribué : ${d.conseiller || 'aucun'}\n\nFiche du contact :\n${J(d.contact)}\n\nBiens compatibles (seuls biens que tu peux citer) :\n${J(d.biens)}\n\nConversation (du plus ancien au plus récent) :\n${d.historique.map(m => `${m.de} : ${m.texte}`).join('\n')}`,
+    user: (d) => `Conseiller attribué : ${d.conseiller || 'aucun'}\n\nFiche du contact :\n${J(d.contact)}\n\nBiens compatibles (seuls biens que tu peux citer) :\n${J(d.biens)}\n\nConversation (du plus ancien au plus récent) :\n${d.historique.map(m => `${m.de} : ${m.texte}`).join('\n')}`,
   },
   // Suggestion de réponse pour le conseiller
   reponse: {
     max: 400,
     system: `Tu proposes au conseiller un message de réponse à envoyer au client, dans la langue du client, signé du prénom du conseiller. 80 mots maximum, ton professionnel et chaleureux, une question fermée à la fin (créneau ou validation). Ne cite que les biens fournis. Réponds par le texte du message seul.`,
-    user: (d) => `Agence :\n${d.agence}\n\nConseiller : ${d.conseiller}\nContact :\n${J(d.contact)}\nBiens compatibles :\n${J(d.biens)}\nDerniers messages :\n${d.historique.map(m => `${m.de} : ${m.texte}`).join('\n')}`,
+    user: (d) => `Conseiller : ${d.conseiller}\nContact :\n${J(d.contact)}\nBiens compatibles :\n${J(d.biens)}\nDerniers messages :\n${d.historique.map(m => `${m.de} : ${m.texte}`).join('\n')}`,
   },
   // A8 : annonce
   annonce: {
