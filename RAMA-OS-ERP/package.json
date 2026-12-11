@@ -1,0 +1,8 @@
+{
+  "name": "agence-plateforme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plateforme de gestion d'agence immobilière : CRM, biens, ventes, équipes, automatisations IA (Claude) et WhatsApp.",
+  "scripts": { "dev": "node dev.js" },
+  "engines": { "node": ">=18" }
+}
