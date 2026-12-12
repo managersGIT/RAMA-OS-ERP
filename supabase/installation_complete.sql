@@ -1,4 +1,4 @@
--- RAMA OS — installation complète (migrations 1 à 5). À coller dans Supabase › SQL Editor › New query, puis Run.
+-- RAMA OS — installation complète (migrations 1 à 6). À coller dans Supabase › SQL Editor › New query, puis Run.
 
 -- >>> 20261212000001_schema.sql
 -- =====================================================================
@@ -1086,6 +1086,7 @@ revoke execute on function public.poser_option(uuid,text,uuid,int), public.reser
 grant execute on function public.poser_option(uuid,text,uuid,int), public.reserver_lot(uuid,uuid,uuid,numeric,numeric,boolean) to authenticated;
 
 -- >>> 20261212000005_programme_direction.sql
+-- (Relançable sans erreur : ne recrée pas ce qui existe déjà.)
 -- =====================================================================
 -- RAMA OS — 5. Programme de la Direction visible par l'équipe
 -- Les conseillers consultent les projets et les fonctions du planning
@@ -1093,12 +1094,15 @@ grant execute on function public.poser_option(uuid,text,uuid,int), public.reserv
 -- la Direction. Le super admin lit et répond ; les nouvelles
 -- annotations sont marquées « non lues » jusqu'à sa lecture.
 -- =====================================================================
+drop policy if exists projets_equipe on projets;
 create policy projets_equipe  on projets            for select to authenticated using (agence_id = (select public.mon_agence()));
+drop policy if exists planning_equipe on planning_fonctions;
 create policy planning_equipe on planning_fonctions for select to authenticated using (agence_id = (select public.mon_agence()));
+drop policy if exists dependances_equipe on planning_dependances;
 create policy dependances_equipe on planning_dependances for select to authenticated
   using (exists (select 1 from public.planning_fonctions f where f.id = fonction_id and f.agence_id = (select public.mon_agence())));
 
-create table programme_notes (
+create table if not exists programme_notes (
   id          bigint generated always as identity primary key,
   agence_id   uuid not null references agences(id) on delete cascade,
   fonction_id uuid references planning_fonctions(id) on delete cascade,
@@ -1110,12 +1114,64 @@ create table programme_notes (
   created_at  timestamptz not null default now(),
   check ((fonction_id is not null) <> (tache_id is not null))
 );
-create index on programme_notes (agence_id, lue_par_direction, created_at desc);
+create index if not exists programme_notes_suivi on programme_notes (agence_id, lue_par_direction, created_at desc);
 alter table programme_notes enable row level security;
+drop policy if exists pnotes_lecture on programme_notes;
 create policy pnotes_lecture on programme_notes for select to authenticated using (agence_id = (select public.mon_agence()));
+drop policy if exists pnotes_ajout on programme_notes;
 create policy pnotes_ajout on programme_notes for insert to authenticated
   with check (agence_id = (select public.mon_agence()) and auteur_id = (select auth.uid())
               and de_la_direction = (select public.est_admin()) and lue_par_direction = (select public.est_admin()));
+drop policy if exists pnotes_lu on programme_notes;
 create policy pnotes_lu on programme_notes for update to authenticated
   using (agence_id = (select public.mon_agence()) and (select public.est_admin()))
   with check (agence_id = (select public.mon_agence()) and (select public.est_admin()));
+
+-- >>> 20261212000006_resultat_taches.sql
+-- =====================================================================
+-- RAMA OS — 6. Résultat des tâches pour la Direction
+-- Un conseiller accepte (termine) sa tâche en notant le résultat ; la
+-- Direction le voit comme « nouveau » jusqu'à sa lecture.
+-- Relançable sans erreur.
+-- =====================================================================
+alter table taches add column if not exists faite_le        timestamptz;
+alter table taches add column if not exists resultat        text;
+alter table taches add column if not exists resultat_par    uuid references membres(id) on delete set null;
+alter table taches add column if not exists resultat_le     timestamptz;
+alter table taches add column if not exists resultat_lu     boolean not null default false;
+
+-- Accepter une tâche : résultat obligatoire, réservé au responsable de la tâche ou à la Direction
+create or replace function public.accepter_tache(p_tache uuid, p_resultat text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare t public.taches;
+begin
+  select * into t from public.taches where id = p_tache for update;
+  if t.id is null or t.agence_id <> public.mon_agence() then raise exception 'Tâche introuvable'; end if;
+  if not public.est_admin() and t.membre_id is distinct from (select auth.uid()) then raise exception 'Seul le responsable de la tâche peut l''accepter'; end if;
+  if coalesce(trim(p_resultat), '') = '' then raise exception 'Le résultat est obligatoire'; end if;
+  update public.taches set faite = true, faite_le = now(), resultat = trim(p_resultat),
+    resultat_par = (select auth.uid()), resultat_le = now(), resultat_lu = public.est_admin()
+  where id = t.id;
+  if t.lead_id is not null then
+    insert into public.lead_evenements (agence_id, lead_id, auteur_id, type, texte)
+    values (t.agence_id, t.lead_id, (select auth.uid()), 'tache', format('Tâche « %s » faite : %s', t.titre, trim(p_resultat)));
+  end if;
+end $$;
+
+-- La Direction marque les résultats comme lus
+create or replace function public.marquer_resultats_lus() returns int
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if not public.est_admin() then raise exception 'Réservé à la Direction'; end if;
+  update public.taches set resultat_lu = true where agence_id = public.mon_agence() and resultat is not null and not resultat_lu;
+  get diagnostics n = row_count; return n;
+end $$;
+
+revoke execute on function public.accepter_tache(uuid,text), public.marquer_resultats_lus() from public, anon;
+grant execute on function public.accepter_tache(uuid,text), public.marquer_resultats_lus() to authenticated;
+
+create or replace view public.v_resultats_a_lire with (security_invoker = true) as
+select t.id, t.titre, t.resultat, t.resultat_le, m.nom as conseiller, t.lead_id
+from public.taches t left join public.membres m on m.id = t.resultat_par
+where t.resultat is not null and not t.resultat_lu;
