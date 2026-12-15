@@ -29,6 +29,10 @@
     {
       "source": "/client",
       "destination": "/client.html"
+    },
+    {
+      "source": "/projets",
+      "destination": "/projets.html"
     }
   ]
 }

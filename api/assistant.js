@@ -25,6 +25,15 @@ Sois factuel et bref ; cite les noms et références exacts.
 ${REGLES}`,
 };
 
+// Limite simple pour la page publique (par instance serveur) : 25 messages / 10 min par adresse IP
+const QUOTA = new Map();
+function quotaDepasse(ip) {
+  const t = Date.now(), L = (QUOTA.get(ip) || []).filter((x) => t - x < 600000);
+  L.push(t); QUOTA.set(ip, L);
+  if (QUOTA.size > 5000) QUOTA.clear();
+  return L.length > 25;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Méthode non autorisée' });
   const key = process.env.ANTHROPIC_API_KEY;
@@ -35,6 +44,9 @@ module.exports = async (req, res) => {
   // le copilote voit des données internes : il exige la clé d'accès de l'application
   const need = process.env.APP_ACCESS_KEY;
   if (mode === 'copilote' && need && req.headers['x-app-key'] !== need) return res.status(401).json({ error: "Clé d'accès de l'application invalide" });
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+  if (mode === 'client' && quotaDepasse(ip)) return res.status(429).json({ error: 'Trop de messages en peu de temps : un conseiller peut vous répondre directement par téléphone.' });
+  if (mode === 'client' && Array.isArray(b.messages) && b.messages.length > 40) return res.status(429).json({ error: 'Conversation trop longue : un conseiller va prendre le relais.' });
   const hist = (Array.isArray(b.messages) ? b.messages : []).filter((m) => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string' && m.content.trim()).slice(-16)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
   if (!hist.length || hist[hist.length - 1].role !== 'user') return res.status(400).json({ error: 'Message manquant' });

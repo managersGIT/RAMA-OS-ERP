@@ -40,3 +40,14 @@ Sans clé, la plateforme fonctionne en mode local (règles simulées).
 - `api/assistant.js` : boucle d'outils Claude (6 étapes max). `api/_outils.js` : les outils et leurs limites. Sans Supabase, les données viennent du navigateur (démo) ; avec `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, elles viennent des vues `catalogue_biens` / `catalogue_lots` (migration 7) et les demandes sont enregistrées dans `contacts` / `leads`.
 - `api/transcrire.js` : transcription des notes vocales (OpenAI, `OPENAI_API_KEY`).
 - Sans clé (ou dans l'aperçu Claude), l'assistant répond en **mode démo local** (règles simples) pour pouvoir tester l'interface.
+
+## Page publique des projets neufs (v17)
+
+- **`/projets`** (fichier `projets.html`) : programmes en commercialisation, répartition des lots par typologie, grille immeuble / étage (disponible, en option, vendu), fiche de chaque lot disponible, filtres (ville, typologie, budget, aide au logement) et assistant client intégré qui renseigne et transmet à un conseiller.
+- Données : `GET /api/catalogue` (public, sans donnée personnelle ; prix des lots vendus masqué). Tant qu'aucun programme n'est publié, la page affiche des programmes de démonstration, signalés comme tels.
+- Publication : dans la plateforme, Grille des lots › **Publier sur le site** (`POST /api/publier`, protégé par `APP_ACCESS_KEY`).
+- Demandes des clients : Boîte de réception › **Demandes du site** (`GET /api/demandes`) importe les demandes enregistrées par l'assistant et les attribue selon les règles.
+- Intégration au site WordPress : lien de menu vers `https://rama-os-erp.vercel.app/projets`, ou intégration dans une page avec
+  `<iframe src="https://rama-os-erp.vercel.app/projets?embed=1" style="width:100%;height:1600px;border:0" title="Projets neufs RAMA"></iframe>`
+  (`?embed=1` masque l'en-tête et le pied de page ; `#AM` ouvre directement un programme).
+- L'assistant public est limité à 25 messages par 10 minutes et par adresse, et à 40 messages par conversation.

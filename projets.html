@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projets neufs et lots disponibles — RAMA, l'immobilier sur mesure</title>
+<meta name="description" content="Programmes neufs commercialisés par RAMA : répartition des lots, typologies, surfaces, prix et disponibilités. Posez vos questions à notre assistant ou contactez un conseiller.">
+<style>
+:root{--nv:#1F2D42;--nv2:#2F4A75;--ac:#B8865B;--ac2:#C8704F;--bg:#F6F4F0;--line:#E5E1D8;--mut:#6B7280;--ok:#2E7D4F;--ok-bg:#E4F3EA;--op:#A86400;--op-bg:#FFF1D6;--so:#8A8F98;--so-bg:#ECEDEF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--nv);line-height:1.5}
+a{color:var(--nv2)}button{font:inherit}
+.top{background:var(--nv);color:#fff}.top .in{max-width:1240px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:.14em}.logo small{display:block;font-size:10.5px;letter-spacing:.22em;font-weight:500;color:#D9C7AE;text-transform:uppercase}
+.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.top nav a{color:#fff;text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:linear-gradient(120deg,var(--nv) 0%,#33496B 60%,#6B5640 100%);color:#fff}.hero .in{max-width:1240px;margin:0 auto;padding:44px 22px 40px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:.01em}.hero p{margin:0;max-width:760px;font-size:16.5px;opacity:.92}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.kpis div b{display:block;font-size:26px;color:#F0D7B4}.kpis div span{font-size:13px;opacity:.85}
+main{max-width:1240px;margin:0 auto;padding:22px}
+.demo{background:#FFF1D6;color:#7A4B00;border:1px solid #F1D08F;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.filters label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.filters select,.filters input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;min-width:150px}
+.filters .chk{flex-direction:row;align-items:center;gap:7px;font-size:14px;color:var(--nv);align-self:flex-end;padding-bottom:9px}.filters input[type=checkbox]{min-width:0;width:18px;height:18px;margin:0;accent-color:var(--nv2)}
+.tscroll{overflow-x:auto}.bats{overflow-x:auto;padding-bottom:4px}.bats .floor{min-width:max-content}.bats .lot{min-width:84px}
+@media(max-width:640px){main{padding:14px}.prog{padding:14px}.prog h2{font-size:22px}table.typ{font-size:13px}.floor>span{width:46px}.hero .in{padding:30px 16px}.filters select,.filters input:not([type=checkbox]){min-width:0;width:100%}.filters label:not(.chk){flex:1 1 140px}.side{position:static}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-bottom:26px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;text-align:left;display:flex;flex-direction:column;gap:8px}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(31,45,66,.12)}.card.on{border-color:var(--pc)}
+.card h3{margin:0;font-size:19px;color:var(--pc)}.card .loc{font-size:13.5px;color:var(--mut)}.card .row{display:flex;justify-content:space-between;font-size:14px}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#EEE}.bar i{display:block}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px}.t-ok{background:var(--ok-bg);color:var(--ok)}.t-op{background:var(--op-bg);color:var(--op)}.t-so{background:var(--so-bg);color:var(--so)}.t-aide{background:#E3F2FD;color:#0D4F8B}
+.prog{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;scroll-margin-top:16px}
+.prog h2{margin:0;font-size:26px}.prog .sub{color:var(--mut);margin:4px 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}.grid2>*{min-width:0}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+table.typ{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 16px}table.typ th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}table.typ td{padding:8px;border-bottom:1px solid #F0ECE4}table.typ td.n{text-align:right;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.bat{margin-bottom:18px}.bat h4{margin:0 0 6px;font-size:15px}.floor{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}.floor>span{width:62px;flex:none;font-size:12px;color:var(--mut);display:flex;align-items:center}
+.lot{flex:1;min-width:0;border:2px solid;border-radius:9px;padding:6px 7px;font-size:11.5px;line-height:1.3;text-align:left;background:#fff;cursor:default}.lot b{display:block;font-size:13px}
+.lot.d{background:var(--ok-bg);border-color:var(--ok);cursor:pointer}.lot.d:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(46,125,79,.25)}.lot.o{background:var(--op-bg);border-color:var(--op)}.lot.v{background:var(--so-bg);border-color:#C9CDD3;color:var(--so)}
+.lot.sel{box-shadow:0 0 0 3px var(--nv)}.lot.dim{opacity:.28}
+.side{position:sticky;top:14px;background:#FBFAF7;border:1px solid var(--line);border-radius:14px;padding:16px}
+.side h3{margin:0 0 6px}.side dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:8px 0 14px}.side dt{color:var(--mut)}.side dd{margin:0;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.b-ac{background:var(--ac2);color:#fff}.b-ac:hover{filter:brightness(1.07)}.b-out{background:#fff;color:var(--nv);border:1px solid var(--line)}.b-full{width:100%;margin-top:8px}
+footer{background:var(--nv);color:#D7DCE4;margin-top:34px}footer .in{max-width:1240px;margin:0 auto;padding:26px 22px;display:flex;gap:30px;flex-wrap:wrap;font-size:14px}footer b{color:#fff}footer a{color:#F0D7B4}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
+/* assistant */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border:0;border-radius:30px;padding:14px 20px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 26px rgba(31,45,66,.35)}.fab:hover{transform:translateY(-2px)}
+.chat{position:fixed;right:16px;bottom:16px;z-index:51;width:min(410px,calc(100vw - 20px));height:min(640px,calc(100vh - 32px));background:#fff;border-radius:18px;box-shadow:0 20px 56px rgba(20,30,50,.32);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}.chat.on{display:flex}
+.chd{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px}.chd b{font-size:15px}.chd small{display:block;opacity:.85;font-size:12px}.chd button{margin-left:auto;background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.cms{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#FBFAF7}
+.m{max-width:86%;padding:9px 13px;border-radius:15px;font-size:14.5px;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--nv2);color:#fff;border-bottom-right-radius:4px}.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}.sugg button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--nv2);text-align:left}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cin textarea{flex:1;resize:none;font:inherit;font-size:14.5px;padding:9px 11px;border:1px solid var(--line);border-radius:11px}
+.cft{font-size:11px;color:var(--mut);padding:0 12px 9px}.cft a{color:var(--mut)}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9AA6B8;animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes d{0%,80%,100%{opacity:.3}40%{opacity:1}}
+body.embed .top,body.embed footer,body.embed .hero{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="logo">RAMA<small>L'immobilier sur mesure</small></div>
+<nav><a href="https://rama-advisory.com/">Accueil</a><a href="https://rama-advisory.com/#homeServices">Services</a><a href="#programmes">Projets neufs</a><a href="https://rama-advisory.com/#contact_section">Contact</a></nav></div></header>
+<section class="hero"><div class="in"><h1>Projets neufs — lots disponibles</h1><p>Découvrez nos programmes en commercialisation et la répartition de leurs lots : typologies, surfaces, étages, prix et disponibilités en temps réel. Notre assistant répond à vos questions et vous met en relation avec un conseiller.</p>
+<div class="kpis" id="kpis"></div></div></section>
+<main>
+  <div id="demo"></div>
+  <div class="filters" id="filters">
+    <label>Ville<select id="fV"><option value="">Toutes</option></select></label>
+    <label>Typologie<select id="fT"><option value="">Toutes</option></select></label>
+    <label>Budget maximum (DH)<input id="fB" type="number" min="0" step="50000" placeholder="ex. 2 500 000"></label>
+    <label class="chk"><input type="checkbox" id="fA"> Éligibles à l'aide au logement</label>
+    <label class="chk"><input type="checkbox" id="fD" checked> Disponibles seulement</label>
+  </div>
+  <div class="cards" id="programmes"></div>
+  <section class="prog" id="detail" hidden></section>
+  <p class="note">Prix indicatifs, hors frais d'acte. Disponibilités mises à jour par nos conseillers ; seule la signature d'un contrat de réservation garantit un lot. L'aide directe au logement est soumise aux conditions du programme public (résidence principale, première acquisition…), à vérifier avec votre conseiller.</p>
+</main>
+<footer><div class="in"><div><b>RAMA Real Estate Advisory</b><br>Commercialisation de projets neufs · Conseil · Transaction</div>
+<div><b>Nous contacter</b><br><a href="tel:+212522989897">+212 5 22 98 98 97</a><br><a href="mailto:info@rama-advisory.com">info@rama-advisory.com</a></div>
+<div><b>Adresse</b><br>Résidence Anfa Square, Bureau n°3<br>Quartier Aéroport, Casablanca</div></div></footer>
+
+<button class="fab" id="fab">✦ Une question ? Notre assistant</button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistant RAMA">
+  <div class="chd"><div><b>Assistant RAMA</b><small>Répond 24 h/24 · un conseiller prend le relais</small></div><button id="cx" aria-label="Fermer">✕</button></div>
+  <div class="cms" id="cms"><div class="m a">Bonjour ! Je peux vous renseigner sur nos programmes neufs, les lots disponibles, les surfaces, les prix et l'aide de l'État au logement, puis vous mettre en relation avec un conseiller. Que recherchez-vous ?</div>
+  <div class="sugg" id="sugg"><button>Quels lots F3 sont disponibles ?</button><button>Quels logements donnent droit à l'aide de l'État ?</button><button>Je souhaite être rappelé par un conseiller</button><button>واش كاين شي شقة ب 400 ألف درهم؟</button></div></div>
+  <form class="cin" id="cf"><textarea id="ct" rows="2" dir="auto" placeholder="Votre message…" aria-label="Votre message"></textarea><button class="btn b-ac" id="cs">Envoyer</button></form>
+  <div class="cft">Assistant automatique : il ne fixe ni prix ni réservation, un conseiller confirme. Vos coordonnées ne sont enregistrées qu'avec votre accord (loi 09-08).</div>
+</div>
+
+<script>
+if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=n=>Number(n).toLocaleString('fr-FR'),short=n=>n>=1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M':Math.round(n/1e3)+' k';
+let CAT={programmes:[],bareme:[[300000,100000],[700000,70000]]},SEL=null,LOT=null;
+const aide=p=>{if(!p)return 0;for(const[m,v]of CAT.bareme)if(p<=m)return v;return 0};
+const fmtD=d=>d?new Date(d).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'à préciser';
+const ST={disponible:['d','Disponible','t-ok'],option:['o','En option','t-op'],vendu:['v','Vendu','t-so']};
+
+async function load(){try{const r=await fetch('/api/catalogue',{cache:'no-store'});if(!r.ok)throw 0;CAT=await r.json()}catch(e){CAT=demoLocal()}
+ if(CAT.demo)$('#demo').innerHTML='<div class="demo"><b>Données de démonstration.</b> Les programmes ci-dessous sont fictifs : ils seront remplacés par les vrais programmes dès leur publication depuis la plateforme.</div>';
+ const V=[...new Set(CAT.programmes.map(p=>p.ville).filter(Boolean))],T=[...new Set(CAT.programmes.flatMap(p=>p.lots.map(l=>l.typologie)))];
+ $('#fV').innerHTML+=V.map(v=>`<option>${esc(v)}</option>`).join('');$('#fT').innerHTML+=T.map(v=>`<option>${esc(v)}</option>`).join('');
+ const all=CAT.programmes.flatMap(p=>p.lots),dispo=all.filter(l=>l.statut==='disponible');
+ $('#kpis').innerHTML=`<div><b>${CAT.programmes.length}</b><span>programmes en commercialisation</span></div><div><b>${dispo.length}</b><span>lots disponibles</span></div><div><b>${dispo.length?short(Math.min(...dispo.map(l=>l.prix))):'—'} DH</b><span>à partir de</span></div><div><b>${dispo.filter(l=>aide(l.prix)).length}</b><span>lots éligibles à l'aide de l'État</span></div>`;
+ const h=location.hash.replace('#','');SEL=CAT.programmes.find(p=>p.code===h)||null;render()}
+function demoLocal(){return {demo:true,bareme:[[300000,100000],[700000,70000]],programmes:[]}}
+const F=()=>({v:$('#fV').value,t:$('#fT').value,b:+$('#fB').value||0,a:$('#fA').checked,d:$('#fD').checked});
+const match=(l,f)=>(!f.t||l.typologie===f.t)&&(!f.b||(l.prix&&l.prix<=f.b))&&(!f.a||aide(l.prix)>0)&&(!f.d||l.statut==='disponible');
+function render(){const f=F(),P=CAT.programmes.filter(p=>!f.v||p.ville===f.v);
+ $('#programmes').innerHTML=P.map(p=>{const L=p.lots,d=L.filter(l=>l.statut==='disponible'),m=L.filter(l=>match(l,f)),mn=d.length?Math.min(...d.map(l=>l.prix)):0,n=k=>L.filter(l=>l.statut===k).length;
+  return `<button class="card${SEL&&SEL.code===p.code?' on':''}" style="--pc:${esc(p.couleur||'#2F4A75')}" data-p="${esc(p.code)}"><h3>${esc(p.nom)}</h3><div class="loc">${esc([p.quartier,p.ville].filter(Boolean).join(', '))} · livraison ${fmtD(p.livraison)}</div>
+  <div class="bar"><i style="flex:${n('disponible')};background:var(--ok)"></i><i style="flex:${n('option')};background:var(--op)"></i><i style="flex:${n('vendu')};background:#C9CDD3"></i></div>
+  <div class="row"><span><b>${d.length}</b> disponible(s) sur ${L.length}</span><span>${mn?'dès <b>'+short(mn)+' DH</b>':'<span class="tag t-so">complet</span>'}</span></div>
+  <div class="row"><span>${[...new Set(L.map(l=>l.typologie))].join(' · ')}</span>${d.some(l=>aide(l.prix))?'<span class="tag t-aide">aide de l\'État</span>':''}</div>
+  ${(f.t||f.b||f.a)?`<div class="row" style="color:var(--nv2)"><span>${m.length} lot(s) correspondant à vos critères</span></div>`:''}</button>`}).join('')||'<p>Aucun programme ne correspond à ce filtre.</p>';
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{SEL=CAT.programmes.find(p=>p.code===c.dataset.p);LOT=null;history.replaceState(null,'','#'+SEL.code);render();$('#detail').scrollIntoView({behavior:'smooth'})});
+ renderDetail(f)}
+function renderDetail(f){const p=SEL,el=$('#detail');if(!p){el.hidden=true;return}el.hidden=false;const L=p.lots,T=[...new Set(L.map(l=>l.typologie))];
+ const rows=T.map(t=>{const A=L.filter(l=>l.typologie===t),D=A.filter(l=>l.statut==='disponible'),s=A.map(l=>l.surface);return `<tr><td><b>${esc(t)}</b></td><td class="n">${Math.min(...s)}${Math.min(...s)!==Math.max(...s)?'–'+Math.max(...s):''} m²</td><td class="n">${A.length}</td><td class="n"><span class="tag ${D.length?'t-ok':'t-so'}">${D.length}</span></td><td class="n">${D.length?'dès '+nf(Math.min(...D.map(l=>l.prix)))+' DH':'—'}</td><td>${D.some(l=>aide(l.prix))?'<span class="tag t-aide">aide '+short(aide(Math.min(...D.map(l=>l.prix))))+'</span>':''}</td></tr>`}).join('');
+ const B=[...new Set(L.map(l=>l.immeuble))];
+ const grid=B.map(b=>{const E=[...new Set(L.filter(l=>l.immeuble===b).map(l=>l.etage))].sort((x,y)=>y-x);return `<div class="bat"><h4>Immeuble ${esc(b)}</h4>${E.map(e=>`<div class="floor"><span>${e===0?'RDC':e<0?'Sous-sol':'Étage '+e}</span>${L.filter(l=>l.immeuble===b&&l.etage===e).map(l=>{const s=ST[l.statut]||ST.vendu,dim=!match(l,{...f,d:false})&&(f.t||f.b||f.a);return `<button class="lot ${s[0]}${LOT&&LOT.ref===l.ref?' sel':''}${dim?' dim':''}" ${l.statut==='disponible'?`data-l="${esc(l.ref)}"`:'disabled'} title="${esc(l.ref)} — ${s[1]}"><b>${esc(l.typologie)}</b>${l.surface} m²<br>${l.statut==='disponible'?short(l.prix):s[1]}</button>`}).join('')}</div>`).join('')}</div>`}).join('');
+ el.innerHTML=`<h2 style="color:${esc(p.couleur||'#2F4A75')}">${esc(p.nom)}</h2><div class="sub">${esc([p.quartier,p.ville].filter(Boolean).join(', '))} · livraison prévue ${fmtD(p.livraison)}${p.promoteur&&!CAT.demo?' · '+esc(p.promoteur):''}</div>${p.description?`<p>${esc(p.description)}</p>`:''}
+ <div class="grid2"><div><h3 style="margin:0">Répartition des lots</h3><div class="tscroll"><table class="typ"><thead><tr><th>Typologie</th><th style="text-align:right">Surface</th><th style="text-align:right">Lots</th><th style="text-align:right">Disponibles</th><th style="text-align:right">Prix</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="legend"><span><i style="background:var(--ok-bg);border:2px solid var(--ok)"></i>Disponible — cliquez pour le détail</span><span><i style="background:var(--op-bg);border:2px solid var(--op)"></i>En option</span><span><i style="background:var(--so-bg);border:2px solid #C9CDD3"></i>Vendu</span></div><div class="bats">${grid}</div></div>
+ <aside class="side" id="side">${LOT?lotSide(p,LOT):`<h3>Choisissez un lot</h3><p style="margin:0 0 10px;color:var(--mut);font-size:14px">Cliquez sur un lot vert pour voir son détail, ou posez directement votre question à notre assistant.</p><button class="btn b-ac b-full" data-ask="Bonjour, je suis intéressé(e) par le programme ${esc(p.nom)}. Quels lots me conseillez-vous ?">Être conseillé sur ce programme</button><a class="btn b-out b-full" href="tel:+212522989897">Appeler un conseiller</a>`}</aside></div>`;
+ el.querySelectorAll('.lot[data-l]').forEach(b=>b.onclick=()=>{LOT=L.find(l=>l.ref===b.dataset.l);renderDetail(F());if(innerWidth<1000)$('#side').scrollIntoView({behavior:'smooth'})});
+ el.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{openChat();send(b.dataset.ask)})}
+function lotSide(p,l){const a=aide(l.prix);return `<h3>Lot ${esc(l.ref)}</h3><span class="tag t-ok">Disponible</span>${a?' <span class="tag t-aide">éligible aide de l\'État</span>':''}
+ <dl><dt>Programme</dt><dd>${esc(p.nom)}</dd><dt>Typologie</dt><dd>${esc(l.typologie)}</dd><dt>Surface</dt><dd>${l.surface} m²</dd><dt>Immeuble</dt><dd>${esc(l.immeuble)}</dd><dt>Étage</dt><dd>${l.etage===0?'Rez-de-chaussée':l.etage}</dd><dt>Orientation</dt><dd>${esc(l.orientation||'—')}</dd><dt>Prix</dt><dd>${nf(l.prix)} DH</dd><dt>Prix au m²</dt><dd>${nf(Math.round(l.prix/l.surface))} DH</dd>${a?`<dt>Aide de l'État</dt><dd>${nf(a)} DH*</dd>`:''}<dt>Livraison</dt><dd>${fmtD(p.livraison)}</dd></dl>
+ <button class="btn b-ac b-full" data-ask="Bonjour, je suis intéressé(e) par le lot ${esc(l.ref)} (${esc(l.typologie)}, ${l.surface} m²) du programme ${esc(p.nom)}. Pouvez-vous me renseigner et me mettre en relation avec un conseiller ?">Je suis intéressé(e)</button>
+ <a class="btn b-out b-full" href="tel:+212522989897">Appeler un conseiller</a><a class="btn b-out b-full" href="mailto:info@rama-advisory.com?subject=${encodeURIComponent('Lot '+l.ref+' — '+p.nom)}">Écrire par e-mail</a>${a?'<p class="note">* Sous conditions d\'éligibilité de l\'acquéreur.</p>':''}`}
+['#fV','#fT','#fB','#fA','#fD'].forEach(s=>$(s).addEventListener('input',render));
+
+/* --- assistant --- */
+const H=[];const cms=$('#cms'),ct=$('#ct'),cs=$('#cs');
+function openChat(){$('#chat').classList.add('on');$('#fab').style.display='none';setTimeout(()=>ct.focus(),50)}
+$('#fab').onclick=openChat;$('#cx').onclick=()=>{$('#chat').classList.remove('on');$('#fab').style.display=''};
+function add(role,t){const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');d.dir='auto';d.textContent=t;cms.append(d);cms.scrollTop=cms.scrollHeight;return d}
+function snapshot(){return {biens:[],lots:CAT.programmes.flatMap(p=>p.lots.filter(l=>l.statut==='disponible').map(l=>({ref:l.ref,programme:p.nom,ville:p.ville,quartier:p.quartier,livraison:p.livraison,immeuble:l.immeuble,etage:l.etage,typologie:l.typologie,surface:l.surface,orientation:l.orientation,prix:l.prix,aide_logement:aide(l.prix)||null})))}}
+async function send(q){q=(q||'').trim();if(!q)return;$('#sugg')?.remove();add('user',q);H.push({role:'user',content:q});ct.value='';cs.disabled=true;const w=add('assistant','');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'client',canal:'site — projets neufs',messages:H,snapshot:snapshot()})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);w.textContent=j.reponse;H.push({role:'assistant',content:j.reponse})}
+ catch(e){w.textContent=(e.message&&/messages|conseiller/.test(e.message)?e.message+'\n':'')+"Notre assistant est momentanément indisponible. Un conseiller vous répond au +212 5 22 98 98 97 ou à info@rama-advisory.com."}
+ cs.disabled=false;ct.focus()}
+$('#cf').onsubmit=e=>{e.preventDefault();send(ct.value)};ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(ct.value)}});
+document.querySelectorAll('#sugg button').forEach(b=>b.onclick=()=>send(b.textContent));
+load();
+</script>
+</body>
+</html>

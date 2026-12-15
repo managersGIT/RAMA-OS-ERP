@@ -20,6 +20,6 @@ http.createServer(async (req, res) => {
     try { await require('./api/' + api[1])(req, res); } catch (e) { res.statusCode = 500; res.end(e.message); }
     return;
   }
-  if (u.pathname === '/' || u.pathname === '/index.html' || u.pathname === '/client.html' || u.pathname === '/client') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.end(fs.readFileSync(path.join(__dirname, u.pathname.startsWith('/client') ? 'client.html' : 'index.html'))); }
+  if (u.pathname === '/' || u.pathname === '/index.html' || u.pathname === '/client.html' || u.pathname === '/client' || u.pathname === '/projets' || u.pathname === '/projets.html') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.end(fs.readFileSync(path.join(__dirname, u.pathname.startsWith('/client') ? 'client.html' : u.pathname.startsWith('/projets') ? 'projets.html' : 'index.html'))); }
   res.statusCode = 404; res.end('Introuvable');
 }).listen(PORT, () => console.log(`Plateforme : http://localhost:${PORT}  ·  IA : ${process.env.ANTHROPIC_API_KEY ? 'clé trouvée' : 'pas de clé (mode local)'}`));
