@@ -149,4 +149,4 @@ async function executer(nom, a, ctx) {
   }
 }
 
-module.exports = { definitions, executer, enLigne };
+module.exports = { definitions, executer, enLigne, sb };

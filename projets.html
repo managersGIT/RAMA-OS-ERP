@@ -11,7 +11,9 @@
 a{color:var(--nv2)}button{font:inherit}
 .top{background:var(--nv);color:#fff}.top .in{max-width:1240px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:22px;letter-spacing:.14em}.logo small{display:block;font-size:10.5px;letter-spacing:.22em;font-weight:500;color:#D9C7AE;text-transform:uppercase}
-.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.top nav a{color:#fff;text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
+.spaces{display:flex;gap:8px}.spaces button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:22px;padding:7px 15px;font-size:13.5px;font-weight:600;cursor:pointer}.spaces button:hover{background:#fff;color:var(--nv)}.spaces button.cs{border-color:#D9A88C}.spaces button.cs:hover{background:#7A4430;border-color:#7A4430;color:#fff}
+.top nav a.site{border:1px solid #D9C7AE;border-radius:22px;padding:7px 15px;font-weight:600;opacity:1;color:#F0D7B4}.top nav a.site:hover{background:#F0D7B4;color:var(--nv);text-decoration:none}
+.top nav{margin-left:auto;align-items:center;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.top nav a{color:#fff;text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
 .hero{background:linear-gradient(120deg,var(--nv) 0%,#33496B 60%,#6B5640 100%);color:#fff}.hero .in{max-width:1240px;margin:0 auto;padding:44px 22px 40px}
 .hero h1{margin:0 0 8px;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:.01em}.hero p{margin:0;max-width:760px;font-size:16.5px;opacity:.92}
 .kpis{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.kpis div b{display:block;font-size:26px;color:#F0D7B4}.kpis div span{font-size:13px;opacity:.85}
@@ -58,7 +60,7 @@ body.embed .top,body.embed footer,body.embed .hero{display:none}
 </head>
 <body>
 <header class="top"><div class="in"><div class="logo">RAMA<small>L'immobilier sur mesure</small></div>
-<nav><a href="https://rama-advisory.com/">Accueil</a><a href="https://rama-advisory.com/#homeServices">Services</a><a href="#programmes">Projets neufs</a><a href="https://rama-advisory.com/#contact_section">Contact</a></nav></div></header>
+<nav><a class="site" href="https://rama-advisory.com/" target="_blank" rel="noopener">Visitez notre site ↗</a></nav><div class="spaces"><button data-space="admin">Espace Admin</button><button class="cs" data-space="collab">Espace conseillers</button></div></div></header>
 <section class="hero"><div class="in"><h1>Projets neufs — lots disponibles</h1><p>Découvrez nos programmes en commercialisation et la répartition de leurs lots : typologies, surfaces, étages, prix et disponibilités en temps réel. Notre assistant répond à vos questions et vous met en relation avec un conseiller.</p>
 <div class="kpis" id="kpis"></div></div></section>
 <main>
@@ -88,7 +90,8 @@ body.embed .top,body.embed footer,body.embed .hero{display:none}
 </div>
 
 <script>
-if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
+const HOOK=window.RAMA_PUB||{},INAPP=!!HOOK.inapp;
+if(!INAPP&&new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nf=n=>Number(n).toLocaleString('fr-FR'),short=n=>n>=1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M':Math.round(n/1e3)+' k';
 let CAT={programmes:[],bareme:[[300000,100000],[700000,70000]]},SEL=null,LOT=null;
@@ -96,13 +99,13 @@ const aide=p=>{if(!p)return 0;for(const[m,v]of CAT.bareme)if(p<=m)return v;retur
 const fmtD=d=>d?new Date(d).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'à préciser';
 const ST={disponible:['d','Disponible','t-ok'],option:['o','En option','t-op'],vendu:['v','Vendu','t-so']};
 
-async function load(){try{const r=await fetch('/api/catalogue',{cache:'no-store'});if(!r.ok)throw 0;CAT=await r.json()}catch(e){CAT=demoLocal()}
+async function load(){try{const r=await fetch('/api/catalogue',{cache:'no-store'});if(!r.ok)throw 0;CAT=await r.json();if(CAT.demo&&HOOK.local)CAT=HOOK.local()}catch(e){CAT=HOOK.local?HOOK.local():demoLocal()}
  if(CAT.demo)$('#demo').innerHTML='<div class="demo"><b>Données de démonstration.</b> Les programmes ci-dessous sont fictifs : ils seront remplacés par les vrais programmes dès leur publication depuis la plateforme.</div>';
  const V=[...new Set(CAT.programmes.map(p=>p.ville).filter(Boolean))],T=[...new Set(CAT.programmes.flatMap(p=>p.lots.map(l=>l.typologie)))];
  $('#fV').innerHTML+=V.map(v=>`<option>${esc(v)}</option>`).join('');$('#fT').innerHTML+=T.map(v=>`<option>${esc(v)}</option>`).join('');
  const all=CAT.programmes.flatMap(p=>p.lots),dispo=all.filter(l=>l.statut==='disponible');
  $('#kpis').innerHTML=`<div><b>${CAT.programmes.length}</b><span>programmes en commercialisation</span></div><div><b>${dispo.length}</b><span>lots disponibles</span></div><div><b>${dispo.length?short(Math.min(...dispo.map(l=>l.prix))):'—'} DH</b><span>à partir de</span></div><div><b>${dispo.filter(l=>aide(l.prix)).length}</b><span>lots éligibles à l'aide de l'État</span></div>`;
- const h=location.hash.replace('#','');SEL=CAT.programmes.find(p=>p.code===h)||null;render()}
+ const h=INAPP?'':location.hash.replace('#','');SEL=CAT.programmes.find(p=>p.code===h)||null;render()}
 function demoLocal(){return {demo:true,bareme:[[300000,100000],[700000,70000]],programmes:[]}}
 const F=()=>({v:$('#fV').value,t:$('#fT').value,b:+$('#fB').value||0,a:$('#fA').checked,d:$('#fD').checked});
 const match=(l,f)=>(!f.t||l.typologie===f.t)&&(!f.b||(l.prix&&l.prix<=f.b))&&(!f.a||aide(l.prix)>0)&&(!f.d||l.statut==='disponible');
@@ -113,7 +116,7 @@ function render(){const f=F(),P=CAT.programmes.filter(p=>!f.v||p.ville===f.v);
   <div class="row"><span><b>${d.length}</b> disponible(s) sur ${L.length}</span><span>${mn?'dès <b>'+short(mn)+' DH</b>':'<span class="tag t-so">complet</span>'}</span></div>
   <div class="row"><span>${[...new Set(L.map(l=>l.typologie))].join(' · ')}</span>${d.some(l=>aide(l.prix))?'<span class="tag t-aide">aide de l\'État</span>':''}</div>
   ${(f.t||f.b||f.a)?`<div class="row" style="color:var(--nv2)"><span>${m.length} lot(s) correspondant à vos critères</span></div>`:''}</button>`}).join('')||'<p>Aucun programme ne correspond à ce filtre.</p>';
- document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{SEL=CAT.programmes.find(p=>p.code===c.dataset.p);LOT=null;history.replaceState(null,'','#'+SEL.code);render();$('#detail').scrollIntoView({behavior:'smooth'})});
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{SEL=CAT.programmes.find(p=>p.code===c.dataset.p);LOT=null;if(!INAPP)history.replaceState(null,'','#'+SEL.code);render();$('#detail').scrollIntoView({behavior:'smooth'})});
  renderDetail(f)}
 function renderDetail(f){const p=SEL,el=$('#detail');if(!p){el.hidden=true;return}el.hidden=false;const L=p.lots,T=[...new Set(L.map(l=>l.typologie))];
  const rows=T.map(t=>{const A=L.filter(l=>l.typologie===t),D=A.filter(l=>l.statut==='disponible'),s=A.map(l=>l.surface);return `<tr><td><b>${esc(t)}</b></td><td class="n">${Math.min(...s)}${Math.min(...s)!==Math.max(...s)?'–'+Math.max(...s):''} m²</td><td class="n">${A.length}</td><td class="n"><span class="tag ${D.length?'t-ok':'t-so'}">${D.length}</span></td><td class="n">${D.length?'dès '+nf(Math.min(...D.map(l=>l.prix)))+' DH':'—'}</td><td>${D.some(l=>aide(l.prix))?'<span class="tag t-aide">aide '+short(aide(Math.min(...D.map(l=>l.prix))))+'</span>':''}</td></tr>`}).join('');
@@ -139,10 +142,11 @@ function add(role,t){const d=document.createElement('div');d.className='m '+(rol
 function snapshot(){return {biens:[],lots:CAT.programmes.flatMap(p=>p.lots.filter(l=>l.statut==='disponible').map(l=>({ref:l.ref,programme:p.nom,ville:p.ville,quartier:p.quartier,livraison:p.livraison,immeuble:l.immeuble,etage:l.etage,typologie:l.typologie,surface:l.surface,orientation:l.orientation,prix:l.prix,aide_logement:aide(l.prix)||null})))}}
 async function send(q){q=(q||'').trim();if(!q)return;$('#sugg')?.remove();add('user',q);H.push({role:'user',content:q});ct.value='';cs.disabled=true;const w=add('assistant','');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
  try{const r=await fetch('/api/assistant',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'client',canal:'site — projets neufs',messages:H,snapshot:snapshot()})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);w.textContent=j.reponse;H.push({role:'assistant',content:j.reponse})}
- catch(e){w.textContent=(e.message&&/messages|conseiller/.test(e.message)?e.message+'\n':'')+"Notre assistant est momentanément indisponible. Un conseiller vous répond au +212 5 22 98 98 97 ou à info@rama-advisory.com."}
+ catch(e){if(HOOK.ask&&!/messages/.test(e.message||'')){try{const a=HOOK.ask(q);if(a){w.textContent=a;H.push({role:'assistant',content:a});cs.disabled=false;ct.focus();return}}catch(_){}}w.textContent=(e.message&&/messages|conseiller/.test(e.message)?e.message+'\n':'')+"Notre assistant est momentanément indisponible. Un conseiller vous répond au +212 5 22 98 98 97 ou à info@rama-advisory.com."}
  cs.disabled=false;ct.focus()}
 $('#cf').onsubmit=e=>{e.preventDefault();send(ct.value)};ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(ct.value)}});
 document.querySelectorAll('#sugg button').forEach(b=>b.onclick=()=>send(b.textContent));
+document.querySelectorAll('[data-space]').forEach(b=>b.onclick=()=>HOOK.login?HOOK.login(b.dataset.space):location.href='/?espace='+b.dataset.space);
 load();
 </script>
 </body>

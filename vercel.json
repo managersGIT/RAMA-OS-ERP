@@ -6,6 +6,9 @@
     "api/assistant.js": {
       "maxDuration": 60
     },
+    "api/whatsapp.js": {
+      "maxDuration": 60
+    },
     "api/transcrire.js": {
       "maxDuration": 60
     }

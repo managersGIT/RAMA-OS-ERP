@@ -41,7 +41,11 @@ Sans clé, la plateforme fonctionne en mode local (règles simulées).
 - `api/transcrire.js` : transcription des notes vocales (OpenAI, `OPENAI_API_KEY`).
 - Sans clé (ou dans l'aperçu Claude), l'assistant répond en **mode démo local** (règles simples) pour pouvoir tester l'interface.
 
-## Page publique des projets neufs (v17)
+## Page publique des projets neufs (v17–v18)
+
+- **v18 : la page publique est la page d'accueil** (`/`). Les accès « Espace Admin » et « Espace conseillers » sont deux boutons en haut à droite ; le formulaire de connexion ne s'ouvre qu'au clic (ou avec `/?espace=admin` / `/?espace=collab`). Après déconnexion, on revient à la page publique.
+- La page est rédigée dans `projets.html` puis intégrée dans `index.html` (isolée dans un shadow DOM) par `python3 outils/construire_page_publique.py` : relancer ce script après toute modification de `projets.html`.
+- Sans serveur (aperçu, démo), la page affiche les programmes de la Grille des lots de la plateforme et l'assistant répond en local ; un numéro de téléphone laissé dans le chat crée un lead « Site web » dans la boîte de réception.
 
 - **`/projets`** (fichier `projets.html`) : programmes en commercialisation, répartition des lots par typologie, grille immeuble / étage (disponible, en option, vendu), fiche de chaque lot disponible, filtres (ville, typologie, budget, aide au logement) et assistant client intégré qui renseigne et transmet à un conseiller.
 - Données : `GET /api/catalogue` (public, sans donnée personnelle ; prix des lots vendus masqué). Tant qu'aucun programme n'est publié, la page affiche des programmes de démonstration, signalés comme tels.
@@ -51,3 +55,23 @@ Sans clé, la plateforme fonctionne en mode local (règles simulées).
   `<iframe src="https://rama-os-erp.vercel.app/projets?embed=1" style="width:100%;height:1600px;border:0" title="Projets neufs RAMA"></iframe>`
   (`?embed=1` masque l'en-tête et le pied de page ; `#AM` ouvre directement un programme).
 - L'assistant public est limité à 25 messages par 10 minutes et par adresse, et à 40 messages par conversation.
+
+## Fonctions IA dans la plateforme (v19)
+
+Chaque fonction utilise Claude (`ANTHROPIC_API_KEY`) ou OpenAI (`OPENAI_API_KEY`) quand la clé est configurée. Sinon, une version locale simplifiée prend le relais, signalée « mode local ». L'IA propose ; rien n'est appliqué ni envoyé sans validation humaine.
+
+| Page | Fonction | Tâche serveur |
+|---|---|---|
+| Fiche lead | ✦ Compte rendu d'appel ou de visite → mise à jour de la fiche + tâche | `fiche_lead` |
+| Fiche lead, Grille des lots, VEFA | ✦ Relances : prospect silencieux, option qui expire, lot qui se libère, appel de fonds en retard | `relance` |
+| Grille des lots (lot réservé) | ✦ Contrôle du dossier à partir des pièces (PDF, photos) | `controle_dossier` (fichiers joints) |
+| Juridique › Relecture de contrat | ✦ Mentions obligatoires et clauses à examiner (VEFA, mandat, compromis, bail), export Word | `relecture_contrat` (fichiers joints) |
+| Grille des lots (programme) | ✦ Description publique, annonces portails FR et AR | `annonce_programme` |
+| Cockpit de pilotage | ✦ Note hebdomadaire de la Direction, export Word | `rapport` |
+| Bilan promoteur | ✦ Lecture du bilan (sensibilités, prix minimum, retard) | `bilan_commente` |
+| Planning | ✦ Proposer un planning à partir d'une description, import dans le Gantt | `plan_gantt` |
+| CRM 360 | ✦ Recherche en langage naturel | `recherche_crm` |
+| Tous les champs de texte | 🎤 Dicter (OpenAI ; sinon dictée du navigateur Chrome / Edge) | `/api/transcrire` |
+| Webhook WhatsApp | Notes vocales des clients transcrites et classées ; messages enregistrés dans Supabase, importés par « Demandes du site & WhatsApp » | `/api/whatsapp` |
+
+Limite d'usage : `IA_QUOTA_JOUR` (400 demandes par jour et par adresse par défaut).
