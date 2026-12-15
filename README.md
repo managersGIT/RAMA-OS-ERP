@@ -32,3 +32,11 @@ Sans clé, la plateforme fonctionne en mode local (règles simulées).
 - `api/whatsapp.js` : webhook Meta (vérification + réception ; extrait le nom du contact, l'annonce Click-to-WhatsApp, la référence de bien, et classe le message avec Claude si la clé est présente).
 - `api/wa_send.js` : envoi d'un message libre ou d'un modèle par la Cloud API (variables `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_DISPLAY_NUMBER`).
 - Étape suivante : Supabase, pour enregistrer les messages reçus par le serveur et les afficher sur tous les postes.
+
+## Assistant IA (v16)
+
+- **Copilote de l'équipe** : bouton « ✦ Assistant » en bas à droite de la plateforme. Il cherche dans les leads, les biens et les lots, résume un dossier, liste les relances et les appels de fonds en retard, et **propose** des actions (tâche, attribution, message) que l'utilisateur valide d'un clic.
+- **Assistant clients** : page `/client` (fichier `client.html`), à relier depuis le site, les annonces et WhatsApp. Il ne voit que le catalogue public (biens en commercialisation, lots libres), qualifie le besoin, propose des biens réellement disponibles et une visite, enregistre la demande avec l'accord du client, et transfère à un conseiller.
+- `api/assistant.js` : boucle d'outils Claude (6 étapes max). `api/_outils.js` : les outils et leurs limites. Sans Supabase, les données viennent du navigateur (démo) ; avec `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, elles viennent des vues `catalogue_biens` / `catalogue_lots` (migration 7) et les demandes sont enregistrées dans `contacts` / `leads`.
+- `api/transcrire.js` : transcription des notes vocales (OpenAI, `OPENAI_API_KEY`).
+- Sans clé (ou dans l'aperçu Claude), l'assistant répond en **mode démo local** (règles simples) pour pouvoir tester l'interface.

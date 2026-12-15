@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAMA Immo Stratégie — Votre conseiller en ligne</title>
+<style>
+:root{--nv:#2F4A75;--ac:#C8704F;--line:#E1E7EF;--mut:#66748A}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F6F9;color:#1F2D42}
+.wrap{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 40px rgba(20,30,50,.08)}
+header{padding:16px 20px;background:linear-gradient(135deg,#2F4A75,#5E35B1);color:#fff}header b{font-size:19px}header b i{font-style:normal;color:#F3B79B}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.ms{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#FBFBFD}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap}.u{align-self:flex-end;background:var(--nv);color:#fff;border-bottom-right-radius:4px}.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.sug{display:flex;flex-wrap:wrap;gap:6px}.sug button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--nv)}.sug button:hover{background:#EEF2F9}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}textarea{flex:1;resize:none;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+button.s{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}button.s:disabled{opacity:.5}
+.ft{font-size:11.5px;color:var(--mut);padding:0 14px 12px}.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9AA6B8;animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes d{0%,80%,100%{opacity:.3}40%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>RAMA <i>Immo Stratégie</i></b><p>Votre conseiller en ligne — achat, location, vente, programmes neufs. Français, darija, العربية, English.</p></header>
+  <div class="ms" id="ms">
+    <div class="b a">Bonjour et bienvenue ! Je peux vous présenter nos biens disponibles, nos programmes neufs (avec l'aide de l'État au logement) et organiser une visite avec un conseiller. Que recherchez-vous ?</div>
+    <div class="sug" id="sug">
+      <button>Je cherche un appartement 3 chambres à Casablanca</button>
+      <button>Quels logements donnent droit à l'aide de l'État ?</button>
+      <button>Je voudrais vendre mon bien</button>
+      <button>واش عندكم شي شقة ب 300 ألف درهم؟</button>
+    </div>
+  </div>
+  <form id="f"><textarea id="t" rows="2" dir="auto" placeholder="Écrivez votre message…" aria-label="Votre message"></textarea><button class="s" id="go">Envoyer</button></form>
+  <div class="ft">Assistant automatique : il ne fixe ni prix ni rendez-vous définitif, un conseiller confirme. Vos coordonnées ne sont enregistrées qu'avec votre accord (loi 09-08).</div>
+</div>
+<script>
+const H=[],ms=document.getElementById('ms'),t=document.getElementById('t'),go=document.getElementById('go');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Démo : sans Supabase, le catalogue public est lu dans les données de démonstration du navigateur (même site).
+function catalogue(){try{const D=JSON.parse(localStorage.getItem('immo-demo-v1')||'null');if(!D)return {};const aide=p=>{for(const[m,v]of(D.promo?.aide||[[300000,100000],[700000,70000]]))if(p<=m)return v;return null};
+ return {biens:(D.props||[]).filter(p=>['En ligne','Avant-première','Sous offre'].includes(p.st)).map(p=>({ref:p.ref,titre:p.titre,type:p.type,operation:p.op||'vente',ville:p.ville,quartier:p.q,prix:p.prix,surface:p.s,chambres:p.ch})),
+  lots:(D.promo?.progs||[]).flatMap(pr=>pr.lots.filter(l=>l.st==='libre').map(l=>({ref:l.id,programme:pr.nom,ville:pr.ville,quartier:pr.quartier,typologie:l.type,surface:l.surf,prix:l.prix,aide_logement:aide(l.prix)})))}}catch(e){return {}}}
+function add(role,txt){const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a');d.dir='auto';d.innerHTML=esc(txt);ms.append(d);ms.scrollTop=ms.scrollHeight;return d}
+async function send(q){q=q.trim();if(!q)return;document.getElementById('sug')?.remove();add('user',q);H.push({role:'user',content:q});t.value='';go.disabled=true;
+ const w=add('assistant','');w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'client',canal:'site',messages:H,snapshot:catalogue()})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+  w.textContent=j.reponse;H.push({role:'assistant',content:j.reponse})}
+ catch(e){w.textContent="Désolé, l'assistant est momentanément indisponible. Vous pouvez nous écrire sur WhatsApp, un conseiller vous répondra rapidement."}
+ go.disabled=false;t.focus()}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();send(t.value)};
+t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(t.value)}});
+document.querySelectorAll('#sug button').forEach(b=>b.onclick=()=>send(b.textContent));
+</script>
+</body>
+</html>
