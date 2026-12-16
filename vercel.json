@@ -11,6 +11,9 @@
     },
     "api/transcrire.js": {
       "maxDuration": 60
+    },
+    "api/brochures.js": {
+      "maxDuration": 60
     }
   },
   "headers": [

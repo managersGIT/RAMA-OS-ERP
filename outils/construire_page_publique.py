@@ -10,7 +10,7 @@ style = style.replace(':root{', ':host{').replace('html{scroll-behavior:smooth}'
 style = style.replace('body{margin:0;', '.pubroot{').replace('body.embed .top,body.embed footer,body.embed .hero{display:none}', '')
 style = style.replace('*{box-sizing:border-box}', '*{box-sizing:border-box}:host{display:block}')
 js = js.replace('const $=s=>document.querySelector(s)', 'const $=s=>R.querySelector(s)').replace('document.querySelectorAll(', 'R.querySelectorAll(')
-assert re.sub(r"document\.(body\.classList\.add\('embed'\)|createElement)", '', js).count('document.')==0, 'référence document restante'
+assert re.sub(r"document\.(body\.classList\.add\('embed'\)|createElement|head\.appendChild)", '', js).count('document.')==0, 'référence document restante'
 html = f'<style>{style}</style><div class="pubroot">{body}</div>'
 blob = ('<script id="pagepublique">/* généré par outils/construire_page_publique.py depuis projets.html — ne pas modifier ici */\n'
         'const PUB_HTML=' + json.dumps(html, ensure_ascii=False).replace('</', '<\\/') + ';\n'

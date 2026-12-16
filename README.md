@@ -83,3 +83,11 @@ Limite d'usage : `IA_QUOTA_JOUR` (400 demandes par jour et par adresse par défa
 - Conditions : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `APP_ACCESS_KEY` dans Vercel, et la même clé saisie une fois dans **Automatisations IA** (champ « Clé d'accès de l'application ») ou directement à côté du bouton « Publier sur le site » de la Grille des lots, sur le poste de la Direction. L'état s'affiche à côté du bouton « Publier sur le site » (qui reste disponible pour forcer une publication).
 - Seul le compte super admin publie automatiquement, pour éviter qu'un autre poste (dont les données sont encore locales) écrase le catalogue en ligne.
 - Le catalogue public est mis en cache 15 s : un changement apparaît chez les visiteurs en moins d'une minute.
+
+## Brochures PDF (v19.3)
+
+- **Espace Admin › Grille des lots › 📄 Brochures PDF** : envoyer un PDF (50 Mo maximum), le rattacher à un programme ou le laisser en « brochure générale », renommer, supprimer, et **importer en un clic les brochures publiées sur rama-advisory.com** (Jasmine Park, Saray, 17 Zaer Park, Edenia Villas ; une autre adresse `rama-advisory.com/wp-content/uploads/…pdf` peut être ajoutée).
+- **Page d'accueil** : section « Brochures » (couverture de chaque PDF, boutons Feuilleter et Télécharger) ; visionneuse page par page (flèches, clavier, glissement du doigt sur mobile, zoom) avec « ⬇ Télécharger le PDF ». Une brochure rattachée à un programme apparaît aussi dans la fiche de ce programme.
+- Stockage : bucket public `brochures` de Supabase Storage, créé automatiquement au premier envoi ; la liste est le fichier `_index.json` du bucket. Aucune migration SQL. API : `/api/brochures` (lecture publique ; écriture protégée par `APP_ACCESS_KEY`).
+- Le navigateur envoie le PDF directement à Supabase par une URL signée (pas de limite de taille Vercel) ; en secours, les fichiers de moins de 3 Mo passent par le serveur.
+- Visionneuse : pdf.js 3.11.174 hébergé dans `vendor/pdfjs` (licence Apache 2.0, voir `vendor/pdfjs/LICENSE`).

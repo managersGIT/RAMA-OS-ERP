@@ -21,5 +21,9 @@ http.createServer(async (req, res) => {
     return;
   }
   if (u.pathname === '/' || u.pathname === '/index.html' || u.pathname === '/client.html' || u.pathname === '/client' || u.pathname === '/projets' || u.pathname === '/projets.html') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.end(fs.readFileSync(path.join(__dirname, u.pathname.startsWith('/client') ? 'client.html' : u.pathname.startsWith('/projets') ? 'projets.html' : 'index.html'))); }
+  if (u.pathname.startsWith('/vendor/')) { // fichiers statiques (pdf.js)
+    const f = path.join(__dirname, path.normalize(u.pathname).replace(/^(\.\.[\/\\])+/, ''));
+    if (f.startsWith(path.join(__dirname, 'vendor')) && fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/plain'); return res.end(fs.readFileSync(f)); }
+  }
   res.statusCode = 404; res.end('Introuvable');
 }).listen(PORT, () => console.log(`Plateforme : http://localhost:${PORT}  ·  IA : ${process.env.ANTHROPIC_API_KEY ? 'clé trouvée' : 'pas de clé (mode local)'}`));
