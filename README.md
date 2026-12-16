@@ -75,3 +75,11 @@ Chaque fonction utilise Claude (`ANTHROPIC_API_KEY`) ou OpenAI (`OPENAI_API_KEY`
 | Webhook WhatsApp | Notes vocales des clients transcrites et classées ; messages enregistrés dans Supabase, importés par « Demandes du site & WhatsApp » | `/api/whatsapp` |
 
 Limite d'usage : `IA_QUOTA_JOUR` (400 demandes par jour et par adresse par défaut).
+
+## Page d'accueil mise à jour automatiquement (v19.1)
+
+- Chaque programme a une case **« Afficher sur la page d'accueil »** (fiche programme, Grille des lots). Cochée par défaut pour un nouveau programme ; décochée pour les deux programmes de démonstration (Jardins d'Anfa, Al Amal).
+- Quand la Direction (compte S.F) enregistre un programme ou un lot, ou change le statut d'un lot, la plateforme publie d'elle-même vers Supabase (`POST /api/publier`, liste complète) environ 2,5 s plus tard. Un programme décoché est retiré de la page d'accueil (`bilan.en_ligne = false`) sans être supprimé de la base.
+- Conditions : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `APP_ACCESS_KEY` dans Vercel, et la même clé saisie une fois dans **Paramètres › Clé d'accès** sur le poste de la Direction. L'état s'affiche à côté du bouton « Publier sur le site » (qui reste disponible pour forcer une publication).
+- Seul le compte super admin publie automatiquement, pour éviter qu'un autre poste (dont les données sont encore locales) écrase le catalogue en ligne.
+- Le catalogue public est mis en cache 15 s : un changement apparaît chez les visiteurs en moins d'une minute.

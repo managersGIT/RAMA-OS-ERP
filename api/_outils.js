@@ -104,7 +104,12 @@ async function executer(nom, a, ctx) {
       return L[0] || { erreur: `Aucun bien ${a.ref} dans le catalogue` };
     }
     case 'chercher_lots': {
-      let L = enLigne() ? await sb('catalogue_lots?select=*&limit=500') : snap.lots || [];
+      let L = snap.lots || [];
+      if (enLigne()) {
+        const [lots, progs] = await Promise.all([sb('catalogue_lots?select=*&limit=500'), sb('programmes?select=nom,bilan')]);
+        const caches = new Set((progs || []).filter((p) => p.bilan?.en_ligne === false).map((p) => p.nom)); // retirés de la page d'accueil
+        L = (lots || []).filter((l) => !caches.has(l.programme));
+      }
       L = L.filter((l) => okTxt(l.programme, a.programme) && okTxt(l.ville, a.ville) && okTxt(l.typologie, a.typologie) && (!a.budget_max || l.prix <= a.budget_max * 1.05));
       return { nombre: L.length, lots: L.slice(0, 10) };
     }
